@@ -467,7 +467,7 @@ section{ padding:72px 0; }
 
 /* --- CUENTA ATRÁS --- */
 .countdown{ display:flex; justify-content:center; gap:clamp(18px,7vw,54px); margin:34px 0 30px; }
-.countdown div{ text-align:center; }
+.countdown div{ text-align:center; min-width:clamp(44px,12.5vw,66px); } /* ancho fijo: los segundos no hacen bailar la fila */
 .countdown span{
   display:block; font-family:var(--serif); font-size:clamp(36px,10vw,52px);
   line-height:1; color:var(--green-dk);
@@ -628,7 +628,7 @@ footer .sig{ display:block; font-family:var(--serif); font-size:32px; margin-top
   <section class="wrap reveal">
     <p class="eyebrow">El día</p>
     <h2 class="title">Dónde y cuándo</h2>
-    <p class="lead">La ceremonia será en el pueblo y de allí salimos juntos al caserío, a unos 20 minutos en coche.</p>
+    <p class="lead">La ceremonia será en Frailes y el banquete será en Alcalá la Real. Desde la parroquia saldremos juntos en bus al caserío, en coche son unos&nbsp;20&nbsp;minutos.</p>
 
     <div class="grid2" style="margin-top:34px">
       <article class="card">
@@ -732,6 +732,7 @@ footer .sig{ display:block; font-family:var(--serif); font-size:32px; margin-top
       <div><span id="d">174</span><small>Días</small></div>
       <div><span id="h">23</span><small>Horas</small></div>
       <div><span id="m">12</span><small>Min</small></div>
+      <div><span id="s">0</span><small>Seg</small></div>
     </div>
 
     <p class="quote">Este día será más bonito si estás tú.</p>
@@ -778,7 +779,8 @@ footer .sig{ display:block; font-family:var(--serif); font-size:32px; margin-top
     var v = {
       d: Math.floor(diff / 86400000),
       h: Math.floor(diff / 3600000) % 24,
-      m: Math.floor(diff / 60000) % 60
+      m: Math.floor(diff / 60000) % 60,
+      s: Math.floor(diff / 1000) % 60
     };
     Object.keys(v).forEach(function(id){
       var el = document.getElementById(id);
